@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Conversor PNG → ICO</title>
+  <style>
+    body { font-family: sans-serif; background: #f0f0f0; text-align: center; padding: 50px; }
+    input, button { margin: 10px; padding: 10px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Conversor PNG → ICO</h1>
+  <p>Selecione uma imagem PNG quadrada (ex: 32x32, 64x64)</p>
+  <input type="file" id="file" accept="image/png">
+  <br>
+  <button onclick="converter()">Converter para .ICO</button>
+
+  <script>
+    function converter() {
+      const input = document.getElementById("file");
+      if (!input.files[0]) return alert("Selecione uma imagem PNG");
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          canvas.width = 32;
+          canvas.height = 32;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, 32, 32);
+          canvas.toBlob(function(blob) {
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "icone.ico";
+            link.click();
+          }, "image/x-icon");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  </script>
+</body>
+</html>
